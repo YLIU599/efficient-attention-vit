@@ -1,0 +1,56 @@
+{
+  "run_name": "20260506_003346_mnist_performer_rope2d_rf64_d4_e128_h4",
+  "args": {
+    "dataset": "mnist",
+    "attention": "performer",
+    "pos_encoding": "rope2d",
+    "epochs": 5,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "weight_decay": 0.05,
+    "patch_size": 4,
+    "embed_dim": 128,
+    "depth": 4,
+    "heads": 4,
+    "mlp_ratio": 2.0,
+    "dropout": 0.1,
+    "performer_features": 64,
+    "seed": 42,
+    "data_dir": "data",
+    "outputs_dir": "outputs",
+    "device": "auto",
+    "num_workers": 0,
+    "limit_train": 0,
+    "limit_val": 0,
+    "save_model": false,
+    "latency_batches": 20
+  },
+  "dataset_info": {
+    "name": "mnist",
+    "image_size": 28,
+    "in_channels": 1,
+    "num_classes": 10,
+    "train_size": 60000,
+    "val_size": 10000
+  },
+  "device": "cuda",
+  "num_parameters": 533770,
+  "best_val_acc": 0.9593,
+  "final_epoch": {
+    "epoch": 5,
+    "train_loss": 0.1564512728492419,
+    "train_acc": 0.9519666666666666,
+    "train_time_sec": 26.44524150000143,
+    "val_loss": 0.1302274266719818,
+    "val_acc": 0.9593,
+    "eval_time_sec": 2.25868470000205
+  },
+  "total_train_eval_time_sec": 145.5509146000004,
+  "latency": {
+    "latency_total_sec": 0.9122992000011436,
+    "latency_batches": 20,
+    "latency_images": 5120,
+    "latency_ms_per_image": 0.17818343750022336
+  },
+  "output_dir": "outputs\\20260506_003346_mnist_performer_rope2d_rf64_d4_e128_h4"
+}

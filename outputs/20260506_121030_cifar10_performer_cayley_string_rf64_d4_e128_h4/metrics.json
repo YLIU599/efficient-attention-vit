@@ -1,0 +1,56 @@
+{
+  "run_name": "20260506_121030_cifar10_performer_cayley_string_rf64_d4_e128_h4",
+  "args": {
+    "dataset": "cifar10",
+    "attention": "performer",
+    "pos_encoding": "cayley_string",
+    "epochs": 5,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "weight_decay": 0.05,
+    "patch_size": 4,
+    "embed_dim": 128,
+    "depth": 4,
+    "heads": 4,
+    "mlp_ratio": 2.0,
+    "dropout": 0.1,
+    "performer_features": 64,
+    "seed": 42,
+    "data_dir": "data",
+    "outputs_dir": "outputs",
+    "device": "auto",
+    "num_workers": 0,
+    "limit_train": 0,
+    "limit_val": 0,
+    "save_model": false,
+    "latency_batches": 20
+  },
+  "dataset_info": {
+    "name": "cifar10",
+    "image_size": 32,
+    "in_channels": 3,
+    "num_classes": 10,
+    "train_size": 50000,
+    "val_size": 10000
+  },
+  "device": "cuda",
+  "num_parameters": 554250,
+  "best_val_acc": 0.5336,
+  "final_epoch": {
+    "epoch": 5,
+    "train_loss": 1.28616602684021,
+    "train_acc": 0.53642,
+    "train_time_sec": 36.62694669999473,
+    "val_loss": 1.3018322792053223,
+    "val_acc": 0.5305,
+    "eval_time_sec": 2.8476878000074066
+  },
+  "total_train_eval_time_sec": 200.06039579999924,
+  "latency": {
+    "latency_total_sec": 1.3303221999958623,
+    "latency_batches": 20,
+    "latency_images": 5120,
+    "latency_ms_per_image": 0.25982855468669186
+  },
+  "output_dir": "outputs\\20260506_121030_cifar10_performer_cayley_string_rf64_d4_e128_h4"
+}
