@@ -43,16 +43,16 @@ Random-feature ablation on CIFAR-10 (Performer): 32 features 59.5%, 64 features 
 
 Learning curves: [CIFAR-10 accuracy](outputs/fair_figures/cifar10_val_accuracy_curve.png), [CIFAR-10 loss](outputs/fair_figures/cifar10_training_loss_curve.png), [Fashion-MNIST accuracy](outputs/fair_figures/fashionmnist_val_accuracy_curve.png).
 
-## What the results say
+## Findings
 
-- **Performer was competitive with softmax attention** (higher on three datasets, 0.6 points lower on CIFAR-10) **but not faster.** With 49 to 64 tokens per image, the quadratic cost of softmax attention is small, and the random-feature projection adds its own work. Linear attention pays off at sequence lengths these images do not reach.
-- **2D RoPE was the most useful addition**, giving the best accuracy on MNIST, Fashion-MNIST and CIFAR-100 for a small latency cost.
-- **The STRING-style encodings did not help at this budget.** The Cayley version was also the slowest; the circulant version trained poorly on MNIST. Both add learned structure that a 5 to 8 epoch budget may not be enough to fit.
+- Performer was about as accurate as softmax attention (higher on three datasets, 0.6 points lower on CIFAR-10) but was not faster. With 49 to 64 tokens per image, softmax attention is already cheap, and the random-feature projection adds its own work. Linear attention should only pay off at longer sequences.
+- 2D RoPE helped the most: best accuracy on MNIST, Fashion-MNIST and CIFAR-100, with a small latency cost.
+- The STRING-style encodings did not help at this budget. The Cayley version was also the slowest, and the circulant version trained poorly on MNIST. Both add learned parameters that 5 to 8 epochs may not be enough to fit.
 - The number of random features (32 to 128) barely changed CIFAR-10 accuracy.
 
 ## Limitations
 
-Each configuration was trained once (one seed) for a few epochs, so differences of about one point are within run-to-run noise and the conclusions are indicative. Models are small and CIFAR accuracy is far from the state of the art by design; the point is a controlled comparison of attention and position encodings under the same budget.
+Each configuration was trained once (one seed) for a few epochs, so differences of about one point are within run-to-run noise and the conclusions are indicative. The models are small and CIFAR accuracy is far below the state of the art; the aim was a comparison of attention and position encodings under the same budget.
 
 ## Reproduce
 
